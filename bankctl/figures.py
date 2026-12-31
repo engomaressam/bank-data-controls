@@ -1,4 +1,4 @@
-"""Draw results/figures/ from the result files.  python -m bankctl.figures"""
+"""Draw results/figures/ from results/seeds.csv: the ten data sets together.  python -m bankctl.figures"""
 from __future__ import annotations
 
 import csv
@@ -30,7 +30,7 @@ def bar(x: float, y: float, width: float, colour: str, round_left: bool, round_r
             f'h{-(width - a - b):.1f}q{-a},0 {-a},{-a}v{-(h - 2 * a)}q0,{-a} {a},{-a}z"/>')
 
 
-def detection(rows: dict[str, dict], theme: str) -> str:
+def detection(rows: dict[str, dict[str, int]], theme: str) -> str:
     surface, ink, quiet, found, missed = THEMES[theme]
     height = TOP + ROW * len(LABELS) + 14
     text = lambda x, y, s, colour=ink, anchor="start", size=14, weight=400: (
@@ -39,16 +39,16 @@ def detection(rows: dict[str, dict], theme: str) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {height}" width="{WIDTH}" height="{height}" role="img" '
         f'aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">',
         '<title id="t">Share of the planted errors that each check found</title>',
-        '<desc id="d">' + escape("; ".join(f"{LABELS[k]}: {rows[k]['correct']} of {rows[k]['planted']}" for k in LABELS)) + "</desc>",
+        '<desc id="d">' + escape("; ".join(f"{LABELS[k]}: {rows[k]['correct']:,} of {rows[k]['planted']:,}" for k in LABELS)) + "</desc>",
         f'<rect width="{WIDTH}" height="{height}" fill="{surface}"/>',
-        text(24, 32, "Six kinds of error are found. The seventh leaves no trace.", size=18, weight=600),
+        text(24, 32, "Six kinds of error show up in the data. The seventh looks normal.", size=18, weight=600),
         f'<rect x="{LEFT}" y="57" width="12" height="12" rx="3" fill="{found}"/>', text(LEFT + 18, 68, "found", quiet, size=13),
         f'<rect x="{LEFT + 74}" y="57" width="12" height="12" rx="3" fill="{missed}"/>', text(LEFT + 92, 68, "missed", quiet, size=13),
         text(FOUND_X, 68, "found", quiet, "end", 13), text(FALSE_X, 68, "false alarms", quiet, "end", 13),
     ]
     for i, (key, label) in enumerate(LABELS.items()):
         r, y = rows[key], TOP + ROW * i
-        planted, right, wrong = int(r["planted"]), int(r["correct"]), int(r["flagged"]) - int(r["correct"])
+        planted, right, wrong = r["planted"], r["correct"], r["flagged"] - r["correct"]
         out.append(text(24, y + 13, label))
         whole = right in (0, planted)
         split = BAR * right / planted
@@ -56,14 +56,18 @@ def detection(rows: dict[str, dict], theme: str) -> str:
             out.append(bar(LEFT, y, split if whole else split - 1, found, True, whole))
         if right < planted:
             out.append(bar(LEFT if whole else LEFT + split + 1, y, BAR - (0 if whole else split + 1), missed, whole, True))
-        out.append(text(FOUND_X, y + 13, f"{right} of {planted}", anchor="end"))
-        out.append(text(FALSE_X, y + 13, str(wrong) if int(r["flagged"]) else "no check", anchor="end"))
+        out.append(text(FOUND_X, y + 13, f"{right:,} of {planted:,}", anchor="end"))
+        out.append(text(FALSE_X, y + 13, f"{wrong:,}" if r["flagged"] else "no check", anchor="end"))
     return "\n".join(out + ["</svg>"]) + "\n"
 
 
 def main() -> None:
-    with open(RESULTS / "detection.csv", newline="", encoding="utf-8") as f:
-        rows = {r["check"]: r for r in csv.DictReader(f)}
+    rows: dict[str, dict[str, int]] = {}
+    with open(RESULTS / "seeds.csv", newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            total = rows.setdefault(r["check"], {"planted": 0, "flagged": 0, "correct": 0})
+            for k in total:
+                total[k] += int(r[k])
     (RESULTS / "figures").mkdir(exist_ok=True)
     for theme in THEMES:
         (RESULTS / "figures" / f"detection-{theme}.svg").write_text(detection(rows, theme), encoding="utf-8", newline="\n")

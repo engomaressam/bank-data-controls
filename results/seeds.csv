@@ -1,0 +1,81 @@
+seed,check,planted,flagged,correct,precision,recall
+2026,swapped_date,300,305,300,0.984,1.0
+2026,negative_amount,200,200,200,1.0,1.0
+2026,duplicate,250,251,250,0.996,1.0
+2026,scale,120,123,116,0.943,0.967
+2026,orphan_account,150,150,150,1.0,1.0
+2026,bad_birth_date,50,50,50,1.0,1.0
+2026,odd_date_naive,300,700,300,0.429,1.0
+2026,(none) wrong_account,40,0,0,,0.0
+2027,swapped_date,300,307,300,0.977,1.0
+2027,negative_amount,200,200,200,1.0,1.0
+2027,duplicate,250,253,250,0.988,1.0
+2027,scale,120,125,114,0.912,0.95
+2027,orphan_account,150,150,150,1.0,1.0
+2027,bad_birth_date,50,50,50,1.0,1.0
+2027,odd_date_naive,300,700,300,0.429,1.0
+2027,(none) wrong_account,40,0,1,,0.025
+2028,swapped_date,300,306,300,0.98,1.0
+2028,negative_amount,200,200,200,1.0,1.0
+2028,duplicate,250,256,250,0.977,1.0
+2028,scale,120,114,106,0.93,0.883
+2028,orphan_account,150,150,150,1.0,1.0
+2028,bad_birth_date,50,50,50,1.0,1.0
+2028,odd_date_naive,300,700,300,0.429,1.0
+2028,(none) wrong_account,40,0,0,,0.0
+2029,swapped_date,300,305,300,0.984,1.0
+2029,negative_amount,200,200,200,1.0,1.0
+2029,duplicate,250,251,250,0.996,1.0
+2029,scale,120,117,109,0.932,0.908
+2029,orphan_account,150,150,150,1.0,1.0
+2029,bad_birth_date,50,50,50,1.0,1.0
+2029,odd_date_naive,300,700,300,0.429,1.0
+2029,(none) wrong_account,40,0,0,,0.0
+2030,swapped_date,300,305,300,0.984,1.0
+2030,negative_amount,200,200,200,1.0,1.0
+2030,duplicate,250,251,250,0.996,1.0
+2030,scale,120,114,106,0.93,0.883
+2030,orphan_account,150,150,150,1.0,1.0
+2030,bad_birth_date,50,50,50,1.0,1.0
+2030,odd_date_naive,300,700,300,0.429,1.0
+2030,(none) wrong_account,40,0,0,,0.0
+2031,swapped_date,300,301,300,0.997,1.0
+2031,negative_amount,200,200,200,1.0,1.0
+2031,duplicate,250,250,250,1.0,1.0
+2031,scale,120,124,114,0.919,0.95
+2031,orphan_account,150,150,150,1.0,1.0
+2031,bad_birth_date,50,50,50,1.0,1.0
+2031,odd_date_naive,300,700,300,0.429,1.0
+2031,(none) wrong_account,40,0,0,,0.0
+2032,swapped_date,300,302,300,0.993,1.0
+2032,negative_amount,200,200,200,1.0,1.0
+2032,duplicate,250,253,250,0.988,1.0
+2032,scale,120,127,108,0.85,0.9
+2032,orphan_account,150,150,150,1.0,1.0
+2032,bad_birth_date,50,50,50,1.0,1.0
+2032,odd_date_naive,300,700,300,0.429,1.0
+2032,(none) wrong_account,40,0,1,,0.025
+2033,swapped_date,300,306,300,0.98,1.0
+2033,negative_amount,200,200,200,1.0,1.0
+2033,duplicate,250,251,250,0.996,1.0
+2033,scale,120,119,106,0.891,0.883
+2033,orphan_account,150,150,150,1.0,1.0
+2033,bad_birth_date,50,50,50,1.0,1.0
+2033,odd_date_naive,300,700,300,0.429,1.0
+2033,(none) wrong_account,40,0,1,,0.025
+2034,swapped_date,300,303,300,0.99,1.0
+2034,negative_amount,200,200,200,1.0,1.0
+2034,duplicate,250,252,250,0.992,1.0
+2034,scale,120,121,113,0.934,0.942
+2034,orphan_account,150,150,150,1.0,1.0
+2034,bad_birth_date,50,50,50,1.0,1.0
+2034,odd_date_naive,300,700,300,0.429,1.0
+2034,(none) wrong_account,40,0,0,,0.0
+2035,swapped_date,300,301,300,0.997,1.0
+2035,negative_amount,200,200,200,1.0,1.0
+2035,duplicate,250,251,250,0.996,1.0
+2035,scale,120,129,117,0.907,0.975
+2035,orphan_account,150,150,150,1.0,1.0
+2035,bad_birth_date,50,50,50,1.0,1.0
+2035,odd_date_naive,300,700,300,0.429,1.0
+2035,(none) wrong_account,40,0,0,,0.0
