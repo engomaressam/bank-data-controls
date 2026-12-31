@@ -1,8 +1,11 @@
+import os
+
 import pymysql
 import pytest
 
 from bankctl.pipeline import CHECKS
 from bankctl.reconcile import MYSQL, POSTGRES, differences, reconcile, totals
+from bankctl.vault import UnknownKey, Vault, rotate
 
 
 @pytest.mark.parametrize("check, precision, recall", [
@@ -79,6 +82,56 @@ def test_a_person_can_be_found_and_erased_without_touching_the_books(bank):
         assert totals(bank.my, MYSQL) == before
     finally:
         bank.my.rollback()
+
+
+def test_the_key_can_be_replaced_even_with_an_interruption(bank):
+    """Stop halfway, look people up with half of them on each key, finish, and then the old key opens nothing."""
+    everyone = "SELECT customer_id, email FROM bank_vault.customer_pii ORDER BY customer_id"
+    old = bank.vault
+
+    def emails(vault):
+        with bank.my.cursor() as cur:
+            cur.execute(everyone)
+            return {c: vault.decrypt(c, "email", b) for c, b in cur.fetchall()}
+
+    before, new_key = emails(old), os.urandom(32)
+    both = Vault(new_key, (bank.key,))
+    assert rotate(bank.my, both, stop_after=1_000) == 1_000
+    assert emails(both) == before
+    find = "SELECT customer_id FROM bank_vault.customer_pii WHERE email_index IN (%s, %s)"
+    for customer in (min(before), max(before)):        # the first is on the new key, the last still on the old one
+        assert bank.one(find, tuple(both.email_indexes(before[customer]))) == (customer,)
+    assert rotate(bank.my, both) == len(before) - 1_000
+    assert rotate(bank.my, both) == 0
+    bank.vault, bank.key = Vault(new_key), new_key     # the old key is gone from here on
+    assert emails(bank.vault) == before
+    with pytest.raises(UnknownKey):
+        emails(old)
+
+
+def test_the_exceptions_file_tells_the_same_story_as_the_scores(bank):
+    count = lambda error, outcome: sum(r["error"] == error and r["outcome"] == outcome for r in bank.exceptions)
+    for check, r in bank.score.items():
+        if check in ("bad_birth_date", "odd_date_naive") or check.startswith("(none)"):
+            continue
+        assert count(check, "found") == r["correct"] and count(check, "missed") == r["planted"] - r["correct"]
+        assert count(check, "false alarm") == r["flagged"] - r["correct"]
+    assert count("wrong_account", "found") == 0
+
+
+def test_what_the_exceptions_file_says_happened_did_happen(bank):
+    held, corrected = (
+        {r[0] for r in rows(bank.my, sql)} for sql in
+        ("SELECT transaction_id FROM bank_core.held", "SELECT transaction_id FROM bank_core.txn WHERE corrected_by IS NOT NULL"))
+    for r in bank.exceptions:
+        i = r["transaction_id"]
+        assert r["what_happened"] == ("held" if i in held else "corrected" if i in corrected else "loaded unchanged")
+
+
+def rows(conn, sql):
+    with conn.cursor() as cur:
+        cur.execute(sql)
+        return cur.fetchall()
 
 
 def test_every_check_has_run(bank):

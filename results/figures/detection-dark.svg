@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 344" width="880" height="344" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Share of the planted errors that each check found</title>
+<desc id="d">Withdrawal stored as a negative amount: 200 of 200; Account number that does not exist: 150 of 150; Empty or impossible birth date: 50 of 50; Transaction sent twice: 250 of 250; Day and month swapped: 300 of 300; Decimal point lost (amount x 100): 116 of 120; Another customer&#x27;s account number: 0 of 40</desc>
+<rect width="880" height="344" fill="#0d1117"/>
+<text x="24" y="32" fill="#efefef" text-anchor="start" font-size="18" font-weight="600">Six kinds of error are found. The seventh leaves no trace.</text>
+<rect x="300" y="57" width="12" height="12" rx="3" fill="#338ced"/>
+<text x="318" y="68" fill="#9c9c9c" text-anchor="start" font-size="13" font-weight="400">found</text>
+<rect x="374" y="57" width="12" height="12" rx="3" fill="#e76624"/>
+<text x="392" y="68" fill="#9c9c9c" text-anchor="start" font-size="13" font-weight="400">missed</text>
+<text x="734" y="68" fill="#9c9c9c" text-anchor="end" font-size="13" font-weight="400">found</text>
+<text x="856" y="68" fill="#9c9c9c" text-anchor="end" font-size="13" font-weight="400">false alarms</text>
+<text x="24" y="105" fill="#efefef" text-anchor="start" font-size="14" font-weight="400">Withdrawal stored as a negative amount</text>
+<path fill="#338ced" d="M304.0,92h322.0q4,0 4,4v8q0,4 -4,4h-322.0q-4,0 -4,-4v-8q0,-4 4,-4z"/>
+<text x="734" y="105" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">200 of 200</text>
+<text x="856" y="105" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">0</text>
+<text x="24" y="139" fill="#efefef" text-anchor="start" font-size="14" font-weight="400">Account number that does not exist</text>
+<path fill="#338ced" d="M304.0,126h322.0q4,0 4,4v8q0,4 -4,4h-322.0q-4,0 -4,-4v-8q0,-4 4,-4z"/>
+<text x="734" y="139" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">150 of 150</text>
+<text x="856" y="139" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">0</text>
+<text x="24" y="173" fill="#efefef" text-anchor="start" font-size="14" font-weight="400">Empty or impossible birth date</text>
+<path fill="#338ced" d="M304.0,160h322.0q4,0 4,4v8q0,4 -4,4h-322.0q-4,0 -4,-4v-8q0,-4 4,-4z"/>
+<text x="734" y="173" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">50 of 50</text>
+<text x="856" y="173" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">0</text>
+<text x="24" y="207" fill="#efefef" text-anchor="start" font-size="14" font-weight="400">Transaction sent twice</text>
+<path fill="#338ced" d="M304.0,194h322.0q4,0 4,4v8q0,4 -4,4h-322.0q-4,0 -4,-4v-8q0,-4 4,-4z"/>
+<text x="734" y="207" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">250 of 250</text>
+<text x="856" y="207" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">1</text>
+<text x="24" y="241" fill="#efefef" text-anchor="start" font-size="14" font-weight="400">Day and month swapped</text>
+<path fill="#338ced" d="M304.0,228h322.0q4,0 4,4v8q0,4 -4,4h-322.0q-4,0 -4,-4v-8q0,-4 4,-4z"/>
+<text x="734" y="241" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">300 of 300</text>
+<text x="856" y="241" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">5</text>
+<text x="24" y="275" fill="#efefef" text-anchor="start" font-size="14" font-weight="400">Decimal point lost (amount x 100)</text>
+<path fill="#338ced" d="M304.0,262h314.0q0,0 0,0v16q0,0 0,0h-314.0q-4,0 -4,-4v-8q0,-4 4,-4z"/>
+<path fill="#e76624" d="M620.0,262h6.0q4,0 4,4v8q0,4 -4,4h-6.0q0,0 0,0v-16q0,0 0,0z"/>
+<text x="734" y="275" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">116 of 120</text>
+<text x="856" y="275" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">7</text>
+<text x="24" y="309" fill="#efefef" text-anchor="start" font-size="14" font-weight="400">Another customer&#x27;s account number</text>
+<path fill="#e76624" d="M304.0,296h322.0q4,0 4,4v8q0,4 -4,4h-322.0q-4,0 -4,-4v-8q0,-4 4,-4z"/>
+<text x="734" y="309" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">0 of 40</text>
+<text x="856" y="309" fill="#efefef" text-anchor="end" font-size="14" font-weight="400">no check</text>
+</svg>

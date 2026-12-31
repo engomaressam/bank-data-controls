@@ -10,6 +10,7 @@ from .vault import Vault
 
 CHECKS = ["swapped_date", "negative_amount", "duplicate", "scale", "orphan_account", "bad_birth_date"]
 COMPARISON = {"odd_date_naive": "swapped_date"}   # a weaker rule, scored against the same planted error
+NO_CHECK = "wrong_account"                        # planted, and nothing in the data gives it away
 
 
 def _rows(path: Path):
@@ -52,11 +53,16 @@ def run_checks(my) -> dict[str, set[int]]:
     return found
 
 
-def score(found: dict[str, set[int]], data: Path) -> list[dict]:
-    """Precision and recall of every check, measured against the list of planted errors."""
+def read_planted(data: Path) -> dict[str, set[int]]:
     planted: dict[str, set[int]] = {}
     for error, record in _rows(data / "planted_errors.csv"):
         planted.setdefault(error, set()).add(int(record))
+    return planted
+
+
+def score(found: dict[str, set[int]], data: Path) -> list[dict]:
+    """Precision and recall of every check, measured against the list of planted errors."""
+    planted = read_planted(data)
     table = []
     for name in CHECKS + list(COMPARISON):
         truth, hits = planted[COMPARISON.get(name, name)], found[name]
@@ -64,9 +70,35 @@ def score(found: dict[str, set[int]], data: Path) -> list[dict]:
         table.append({"check": name, "planted": len(truth), "flagged": len(hits), "correct": right,
                       "precision": round(right / len(hits), 3) if hits else None, "recall": round(right / len(truth), 3)})
     any_check = set().union(*(found[c] for c in CHECKS if c != "bad_birth_date"))
-    truth = planted["wrong_account"]
-    table.append({"check": "(none) wrong_account", "planted": len(truth), "flagged": 0, "correct": len(truth & any_check),
+    truth = planted[NO_CHECK]
+    table.append({"check": f"(none) {NO_CHECK}", "planted": len(truth), "flagged": 0, "correct": len(truth & any_check),
                   "precision": None, "recall": round(len(truth & any_check) / len(truth), 3)})
+    return table
+
+
+def exceptions(my, found: dict[str, set[int]], data: Path) -> list[dict]:
+    """One row per error found, missed or wrongly reported, with what happened to the transaction. Run it before load_core.
+
+    Birth dates are left out: they belong to customers, not to transactions.
+    """
+    planted = read_planted(data)
+    held = found["duplicate"] | found["scale"] | found["orphan_account"]
+    corrected = found["swapped_date"] | found["negative_amount"]
+    with my.cursor() as cur:
+        cur.execute("""SELECT t.transaction_id, DATE(t.posted_at), c.branch_code, b.country, t.channel, t.type, t.amount
+                       FROM bank_staging.txn t LEFT JOIN bank_staging.account a USING (account_no)
+                       LEFT JOIN bank_staging.customer c USING (customer_id) LEFT JOIN bank_staging.branch b USING (branch_code)""")
+        transaction = {r[0]: r[1:] for r in cur.fetchall()}
+    table = []
+    for error in [c for c in CHECKS if c != "bad_birth_date"] + [NO_CHECK]:
+        truth, hits = planted[error], found.get(error, set())
+        for i in sorted(truth | hits):
+            day, branch, country, channel, kind, amount = transaction[i]
+            table.append({
+                "error": error, "transaction_id": i, "posted_on": day, "branch": branch or "unknown", "country": country or "unknown",
+                "channel": channel, "type": kind, "amount_in_file": amount,
+                "outcome": "found" if i in truth & hits else "missed" if i in truth else "false alarm",
+                "what_happened": "held" if i in held else "corrected" if i in corrected else "loaded unchanged"})
     return table
 
 

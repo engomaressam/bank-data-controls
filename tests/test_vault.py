@@ -3,7 +3,7 @@ import os
 import pytest
 from cryptography.exceptions import InvalidTag
 
-from bankctl.vault import Vault
+from bankctl.vault import UnknownKey, Vault
 
 KEY = os.urandom(32)
 
@@ -20,8 +20,22 @@ def test_equal_values_do_not_look_equal():
 
 def test_another_key_opens_nothing():
     blob = Vault(KEY).encrypt(1, "email", "x@example.com")
-    with pytest.raises(InvalidTag):
+    with pytest.raises(UnknownKey):
         Vault(os.urandom(32)).decrypt(1, "email", blob)
+
+
+def test_a_forged_key_name_opens_nothing():
+    blob, other = Vault(KEY).encrypt(1, "email", "x@example.com"), Vault(os.urandom(32))
+    with pytest.raises(InvalidTag):
+        other.decrypt(1, "email", other.key_name + blob[4:])
+
+
+def test_old_and_new_key_work_side_by_side():
+    old, new_key = Vault(KEY), os.urandom(32)
+    both = Vault(new_key, (KEY,))
+    assert both.decrypt(1, "email", old.encrypt(1, "email", "x@example.com")) == "x@example.com"
+    assert Vault(new_key).decrypt(1, "email", both.encrypt(1, "email", "x@example.com")) == "x@example.com"
+    assert both.email_indexes("x@example.com") == [Vault(new_key).email_index("x@example.com"), old.email_index("x@example.com")]
 
 
 @pytest.mark.parametrize("customer, field", [(2, "email"), (1, "tax_ref")])

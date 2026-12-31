@@ -21,6 +21,16 @@ def differences(a: dict, b: dict) -> list[tuple]:
     return [(k, a.get(k), b.get(k)) for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
 
 
+def books(my, pg) -> list[dict]:
+    """Every group side by side: what MySQL has and what PostgreSQL has."""
+    source, warehouse = totals(my, MYSQL), totals(pg, POSTGRES)
+    nothing = (0, Decimal("0.00"))
+    return [{"month": m, "branch": b, "type": t,
+             "rows_mysql": source.get((m, b, t), nothing)[0], "rows_postgresql": warehouse.get((m, b, t), nothing)[0],
+             "amount_mysql": source.get((m, b, t), nothing)[1], "amount_postgresql": warehouse.get((m, b, t), nothing)[1]}
+            for m, b, t in sorted(set(source) | set(warehouse))]
+
+
 def reconcile(my, pg) -> dict:
     """File = core + held, and MySQL = PostgreSQL for every month, branch and transaction type."""
     with my.cursor() as cur:

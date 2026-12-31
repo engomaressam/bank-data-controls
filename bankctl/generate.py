@@ -21,7 +21,7 @@ PLANTED = {
     "duplicate": 250,        # the same transaction sent twice, seconds apart
     "scale": 120,            # the decimal point lost: 45.50 became 4550.00
     "orphan_account": 150,   # a mistyped account number that does not exist
-    "wrong_account": 40,     # a mistyped account number that does exist
+    "wrong_account": 40,     # another customer's account number: valid, and wrong
     "bad_birth_date": 50,    # empty or impossible
 }
 LEGIT_BACKDATED = 400        # real corrections, valued 20 to 90 days back: they look like errors and are not

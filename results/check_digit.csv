@@ -1,0 +1,13 @@
+account numbers,typing error,errors made,refused while typing,no such account,reaches somebody else's account,share that reaches somebody else
+"random, no check digit",one digit wrong,468000,0,467968,32,0.0068%
+"random, no check digit",two neighbours swapped,40988,0,40986,2,0.0049%
+"random, no check digit",two digits wrong,14742000,0,14740906,1094,0.0074%
+"consecutive, no check digit",one digit wrong,468000,0,271552,196448,41.9761%
+"consecutive, no check digit",two neighbours swapped,43600,0,29200,14400,33.0275%
+"consecutive, no check digit",two digits wrong,14742000,0,12549026,2192974,14.8757%
+consecutive + 1 check digit (Luhn),one digit wrong,526500,526500,0,0,0.0000%
+consecutive + 1 check digit (Luhn),two neighbours swapped,49451,48861,212,378,0.7644%
+consecutive + 1 check digit (Luhn),two digits wrong,18954000,16848000,1667170,438830,2.3152%
+consecutive + 2 check digits (mod 97),one digit wrong,585000,585000,0,0,0.0000%
+consecutive + 2 check digits (mod 97),two neighbours swapped,55414,55414,0,0,0.0000%
+consecutive + 2 check digits (mod 97),two digits wrong,23692500,23520017,112813,59670,0.2519%

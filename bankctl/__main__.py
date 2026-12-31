@@ -9,8 +9,8 @@ from pathlib import Path
 from . import access
 from .db import mysql, postgres
 from .generate import generate
-from .pipeline import load_core, load_warehouse, run_checks, score, stage
-from .reconcile import reconcile
+from .pipeline import exceptions, load_core, load_warehouse, run_checks, score, stage
+from .reconcile import books, reconcile
 from .vault import Vault
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -29,15 +29,18 @@ def main() -> int:
     print("generated", generate(data))
     my, pg = mysql(), postgres()
     stage(my, data)
-    detection = score(run_checks(my), data)
+    found = run_checks(my)
+    detection = score(found, data)
     write_csv(RESULTS / "detection.csv", detection)
     for r in detection:
         print("  ", r)
+    write_csv(RESULTS / "exceptions.csv", exceptions(my, found, data))
     load_core(my, Vault.from_env())
     load_warehouse(my, pg)
     report = reconcile(my, pg)
     (RESULTS / "reconciliation.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
+    write_csv(RESULTS / "books.csv", books(my, pg))
     table = access.matrix(access.set_up(my))
     write_csv(RESULTS / "access.csv", [{"action": a, **{p: "yes" if table[p][a] else "no" for p in table}} for a in access.ACTIONS])
     right = all({a for a, ok in table[p].items() if ok} == access.ALLOWED[p] for p in table)

@@ -12,6 +12,12 @@ jobs:
   controls:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [everything, ten data sets]
+    name: ${{ matrix.part }}
     services:
       mysql:
         image: mysql:8.4
@@ -38,16 +44,24 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Tests
+        if: matrix.part == 'everything'
         run: python -m pytest -q -rs --durations=5
       - name: Full run
-        if: always()
+        if: always() && matrix.part == 'everything'
         run: |
           export BANK_DATA_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
           python -m bankctl
-      - name: The committed results are the current results
-        run: git diff --exit-code -- results
+          python -m bankctl.checkdigit
+          python -m bankctl.figures
+      - name: The same checks on ten data sets
+        if: matrix.part == 'ten data sets'
+        run: python -m bankctl.seeds
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: results
+          name: results ${{ matrix.part }}
           path: results
+      - name: The committed results are the current results
+        run: |
+          git add -N results
+          git diff --exit-code --stat -- results
