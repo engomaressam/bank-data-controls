@@ -83,3 +83,11 @@ def test_a_person_can_be_found_and_erased_without_touching_the_books(bank):
 
 def test_every_check_has_run(bank):
     assert set(CHECKS) <= set(bank.found)
+
+
+def test_the_tidy_looking_cast_that_finds_nothing(bank):
+    """Why a warning stops the run: this expression is NULL for a perfectly good date (seen on MySQL 8.4.13)."""
+    bank.run("CREATE TEMPORARY TABLE bank_staging.one_date (d VARCHAR(10))")
+    bank.run("INSERT INTO bank_staging.one_date VALUES ('1980-01-31')")
+    tidy, plain = bank.one("SELECT CAST(NULLIF(d, '') AS DATE), CAST(d AS DATE) FROM bank_staging.one_date")
+    assert tidy is None and str(plain) == "1980-01-31"

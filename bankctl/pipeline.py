@@ -44,6 +44,9 @@ def run_checks(my) -> dict[str, set[int]]:
         for name in CHECKS + list(COMPARISON):
             cur.execute(statements(SQL / "mysql" / "checks" / f"{name}.sql")[0])
             found[name] = {r[0] for r in cur.fetchall()}
+            cur.execute("SHOW WARNINGS")
+            if warnings := cur.fetchall():      # MySQL hides a broken rule behind a warning and returns fewer rows
+                raise RuntimeError(f"{name}.sql ran with warnings: {warnings[:3]}")
             if name in CHECKS:
                 _insert(cur, "bank_staging.flag", [(name, i) for i in sorted(found[name])], 2)
     return found
