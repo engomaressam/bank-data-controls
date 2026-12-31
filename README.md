@@ -4,7 +4,7 @@
 
 Can you trust a bank's numbers, and who can read its customers' data? This project answers both with tests instead of promises.
 
-It generates a year of bank data with 200,000 transactions, plants 1,110 known errors in it, and then measures how many of them each check finds. The checked data goes from MySQL to a PostgreSQL warehouse, where every total has to match to the cent. Personal data is encrypted before it reaches the database, and the access rules are tested by signing in as each person.
+It generates a year of bank data with 200,000 transactions, plants 1,110 known errors in it, and then measures how many of them each check finds. The checked data goes from MySQL to a PostgreSQL warehouse, where every total has to match to the cent. Personal data is kept only in encrypted form, with the key outside the database, and the access rules are tested by signing in as each person.
 
 All data is synthetic. The figures below come from [`results/`](results), and every push runs everything again on GitHub Actions and fails if a result file changes.
 
@@ -57,7 +57,7 @@ It has to be stopped while the account number is being typed. To see how well th
 | Consecutive, 2 check digits (mod 97, as in an IBAN) | 0 | 0 | 0.25% |
 | Random 8 digits, no check digit | 0.007% | 0.005% | 0.007% |
 
-Numbering accounts one after the other is what makes a typing error dangerous: nearly half of the single-digit errors hit a real customer. Two check digits refuse all of them.
+Numbering accounts one after the other is what makes a typing error dangerous: nearly half of the single-digit errors hit a real customer. One check digit refuses all of those; two also refuse every swap of neighbours.
 
 A check digit doesn't help when somebody picks the wrong customer, because that number is valid. For that, the screen has to show the account holder's name before the booking.
 
