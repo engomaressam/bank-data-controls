@@ -4,7 +4,7 @@
 
 Can you trust a bank's numbers, and who can read its customers' data? This project answers both with tests instead of promises.
 
-It generates a year of bank data with 200,000 transactions, plants 1,110 known errors in it, and then measures how many of them each check finds. The checked data goes from MySQL to a PostgreSQL warehouse, where every total has to match to the cent. Personal data is kept only in encrypted form, with the key outside the database, and the access rules are tested by signing in as each person.
+It generates a year of bank data with 200,000 transactions, plants 1,110 known errors in it, and then measures how many of them each check finds. The checked data goes from MySQL to a PostgreSQL warehouse, where every total has to match to the cent. After staging, personal data is kept only in encrypted form, with the key outside the database, and the access rules are tested by signing in as each person.
 
 All data is synthetic. The figures below come from [`results/`](results), and every push runs everything again on GitHub Actions and fails if a result file changes.
 
