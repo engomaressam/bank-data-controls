@@ -1,0 +1,10 @@
+action,tariq_teller,fatma_finance,amal_analyst,pola_privacy
+read encrypted personal data,yes,no,no,yes
+erase a person,no,no,no,yes
+read customers (no names),yes,no,no,no
+read transactions,yes,yes,no,no
+book a transaction,yes,no,no,no
+change an amount,no,no,no,no
+delete a transaction,no,no,no,no
+read held transactions,no,yes,no,no
+read totals by branch and month,no,no,yes,no

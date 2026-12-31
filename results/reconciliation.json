@@ -1,0 +1,13 @@
+{
+  "rows in the file": 200000,
+  "rows loaded": 199476,
+  "of these corrected": 505,
+  "rows held for a person": 524,
+  "rows unexplained": 0,
+  "amount unexplained": "0.00",
+  "groups compared (month, branch, type)": 665,
+  "groups that differ": 0,
+  "total amount in MySQL": "30108955.56",
+  "total amount in PostgreSQL": "30108955.56",
+  "ok": true
+}

@@ -1,0 +1,9 @@
+check,planted,flagged,correct,precision,recall
+swapped_date,300,305,300,0.984,1.0
+negative_amount,200,200,200,1.0,1.0
+duplicate,250,251,250,0.996,1.0
+scale,120,123,116,0.943,0.967
+orphan_account,150,150,150,1.0,1.0
+bad_birth_date,50,50,50,1.0,1.0
+odd_date_naive,300,700,300,0.429,1.0
+(none) wrong_account,40,0,0,,0.0
