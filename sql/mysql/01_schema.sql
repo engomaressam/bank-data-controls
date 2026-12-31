@@ -21,7 +21,7 @@ CREATE TABLE bank_core.branch (
   branch_code VARCHAR(10) PRIMARY KEY, branch_name VARCHAR(60) NOT NULL, country VARCHAR(40) NOT NULL);
 CREATE TABLE bank_core.customer (
   customer_id INT PRIMARY KEY, branch_code VARCHAR(10) NOT NULL, country VARCHAR(40) NOT NULL, joined_on DATE NOT NULL,
-  birth_year SMALLINT NULL COMMENT 'NULL when the file had no usable birth date; the full date is in the vault',
+  birth_year SMALLINT NULL COMMENT 'NULL when the file had no usable birth date (the full date is in the vault)',
   FOREIGN KEY (branch_code) REFERENCES bank_core.branch (branch_code));
 CREATE TABLE bank_core.account (
   account_no VARCHAR(12) PRIMARY KEY, customer_id INT NOT NULL,

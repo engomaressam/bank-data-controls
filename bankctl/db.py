@@ -28,7 +28,11 @@ def postgres():
 def statements(path: Path) -> list[str]:
     """The statements of a script. Comments go first; no script here has a semicolon inside a string."""
     text = re.sub(r"--[^\n]*", "", path.read_text(encoding="utf-8"))
-    return [s.strip() for s in text.split(";") if s.strip()]
+    found = [s.strip() for s in text.split(";") if s.strip()]
+    for s in found:
+        if s.count("'") % 2:
+            raise ValueError(f"{path.name}: a semicolon inside a string near {s[-60:]!r}")
+    return found
 
 
 def run_script(conn, path: Path) -> None:
