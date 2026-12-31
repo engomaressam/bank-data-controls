@@ -8,6 +8,8 @@ It generates a year of bank data with 200,000 transactions, plants 1,110 known e
 
 All data is synthetic. The figures below come from [`results/`](results), and every push runs everything again on GitHub Actions and fails if a result file changes.
 
+The same results as a [dashboard on Tableau Public](https://public.tableau.com/app/profile/omar.essam3753/viz/Bankdatacontrols/Bankdatacontrolsgenerateddatanorealbank).
+
 ```mermaid
 flowchart LR
   F[CSV files<br>200,000 transactions] --> S[(MySQL<br>staging)]
